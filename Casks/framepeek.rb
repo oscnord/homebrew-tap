@@ -1,6 +1,6 @@
 cask "framepeek" do
-  version "2.3.0"
-  sha256 "0260220c84f22e73d419279c0fbcbe19c24a032c77da110bf0e48d41ea79de96"
+  version "2.3.1"
+  sha256 "7ff13a31b794441358c5be8559a0ffe16f8700f0016534d94645bc37b546b2eb"
 
   url "https://github.com/oscnord/FramePeek/releases/download/v#{version}/FramePeek-#{version}.dmg"
   name "FramePeek"
