@@ -45,7 +45,7 @@ jobs:
 
       - name: Check the style and the downloads
         run: |
-          brew style oscnord/tap
+          brew style oscnord/tap/framepeek oscnord/tap/framepeek-cli
           brew audit --strict --online --cask oscnord/tap/framepeek
           brew audit --strict --online --formula oscnord/tap/framepeek-cli
 
