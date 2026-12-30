@@ -44,6 +44,8 @@ jobs:
           brew trust --tap oscnord/tap
 
       - name: Check the style and the downloads
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           brew style oscnord/tap/framepeek oscnord/tap/framepeek-cli
           brew audit --strict --online --cask oscnord/tap/framepeek
