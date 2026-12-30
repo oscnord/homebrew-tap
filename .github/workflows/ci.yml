@@ -59,7 +59,10 @@ jobs:
       - name: Install and start the app
         run: |
           brew install --cask oscnord/tap/framepeek
-          open -a FramePeek
+          spctl --assess --verbose /Applications/FramePeek.app
+          # Nobody can answer the "downloaded from the internet" question here
+          xattr -dr com.apple.quarantine /Applications/FramePeek.app
+          open /Applications/FramePeek.app
           sleep 15
           pgrep -x FramePeek
 
