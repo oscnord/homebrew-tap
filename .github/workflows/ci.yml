@@ -23,7 +23,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Update to the latest FramePeek release
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
