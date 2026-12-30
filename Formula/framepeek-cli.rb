@@ -1,8 +1,8 @@
 class FramepeekCli < Formula
   desc "Inspect video and audio files from the command-line or an AI agent"
   homepage "https://www.oscarnord.com/FramePeek/"
-  url "https://github.com/oscnord/FramePeek/releases/download/v2.2.0/framepeek-cli-2.2.0.tar.gz"
-  sha256 "278ebfd54e7182106c85b3a2832afe869ce0787a0c6be6463bd2c36d341c4ed0"
+  url "https://github.com/oscnord/FramePeek/releases/download/v2.2.1/framepeek-cli-2.2.1.tar.gz"
+  sha256 "c95d8475dfba5fe0bbaa83b94ccb976187b946e8c25e13b0a815d7e27df5d7d5"
   license "MIT"
 
   livecheck do
