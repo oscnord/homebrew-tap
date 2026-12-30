@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_NO_ANALYTICS: 1
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update to the latest FramePeek release
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./update.sh
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          version=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/framepeek.rb)
+          git commit -am "chore: update FramePeek to $version"
+
+      - name: Add this checkout as the tap
+        run: |
+          git switch -C main
+          brew tap oscnord/tap "$GITHUB_WORKSPACE"
+          brew trust --tap oscnord/tap
+
+      - name: Check the style and the downloads
+        run: |
+          brew style oscnord/tap
+          brew audit --strict --online --cask oscnord/tap/framepeek
+          brew audit --strict --online --formula oscnord/tap/framepeek-cli
+
+      - name: Install and run the command line tool
+        run: |
+          brew install oscnord/tap/framepeek-cli
+          brew test oscnord/tap/framepeek-cli
+
+      - name: Install and start the app
+        run: |
+          brew install --cask oscnord/tap/framepeek
+          open -a FramePeek
+          sleep 15
+          pgrep -x FramePeek
+
+      - name: Publish the update
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: git push origin HEAD:main
